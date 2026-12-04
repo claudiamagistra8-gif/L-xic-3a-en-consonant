@@ -287,23 +287,17 @@ const E2=[
 ];
 
 /* ================= 3. PREGUNTES I RESPOSTES ================= */
-const TEXT="[n:Cornelius] est [n:vir] [n:Romanus] et [n:Claudia] est [n:femina] [n:Graeca]. [n:Lucius] et [n:Titus] sunt [n:filii] [g:Cornelii] et [g:Claudiae]; [n:Cornelia] est [n:filia] [n:parva]. [n:Sabinus] est [n:servus] [g:Cornelii], et [n:Lydia] est [n:ancilla] [g:Claudiae].<br><br>[n:Cornelia] [n:laeta] cantat. [n:Lucius] [a:Corneliam] audit et ridet. [a:Corneliam] pulsat [n:Lucius], [n:puer] [n:improbus]! [n:Cornelia] plorat. [n:Titus], [n:puer] [n:probus], [a:Corneliam] videt et [a:Lucium] pulsat. Iam [n:Lucius] non ridet, sed plorat.<br><br>[n:Lucius] [a:Claudiam] vocat: «Mater! Ma-ter!» [n:Claudia] [a:filium] non audit, sed [n:Lydia] [a:eum] audit. [a:Lydiam] [n:Claudia] interrogat: «Cur [n:Lucius] plorat?» [n:Lydia] respondet: «[n:Lucius] plorat quia [n:Titus] [a:eum] pulsat.» [n:Claudia] [n:irata] [a:Titum] vocat.<br><br>[n:Sabinus] venit et respondet: «Domina, [n:Lucius] est [n:puer] [n:improbus], non [n:Titus]!» [n:Claudia] [a:Corneliam] interrogat: «[n:Quis] [a:te] pulsat?» [n:Cornelia] respondet: «[n:Lucius] [a:me] pulsat!» [n:Claudia] [a:Titum] non verberat.<br><br>[n:Cornelius] dormit neque [a:Lucium] neque [a:Corneliam] audit. Iam [n:Cornelius] venit. [a:Lucium] [n:Cornelius] [n:iratus] verberat. [n:Lucius] plorat; [n:Titus] ridet.";
+const TEXT="[n:Cornelius] est [n:vir] [n:Romanus]. [n:Lucius] et [n:Titus] sunt [n:filii] [g:Cornelii]; [n:Cornelia] est [n:filia]. [n:Sabinus] est [n:servus] [g:Cornelii].<br><br>[a:Corneliam] pulsat [n:Lucius], [n:puer] [n:improbus]! [n:Cornelia] plorat. [n:Titus] [a:Corneliam] videt et [a:Lucium] pulsat. Iam [n:Lucius] plorat et [a:Cornelium] vocat. [a:Lucium] [n:Cornelius] non audit, quia dormit. [n:Sabinus] [a:Lucium] audit et [a:dominum] vocat. [n:Cornelius] venit et [a:Lucium] verberat. [n:Titus] ridet.";
 const E3=[
- {q:"Quis est Claudia?",a:"[n:Claudia] est [n:femina] [n:Graeca]. [n:Claudia] est [n:mater] [g:Lucii], [g:Titi] et [g:Corneliae].",f:"Amb <i>est</i>: subjecte i atribut en nominatiu. <i>Lucii, Titi, Corneliae</i>: CN de parentiu."},
- {q:"Cuius filia est Cornelia?",a:"[n:Cornelia] est [n:filia] [g:Cornelii] et [g:Claudiae].",f:"<i>Cuius?</i> → la resposta va en genitiu. Compte: <i>Cornelia</i> és la filla i <i>Cornelius</i> el pare."},
+ {q:"Quis est Cornelius?",a:"[n:Cornelius] est [n:vir] [n:Romanus]. [n:Cornelius] est [n:pater] [g:Lucii], [g:Titi] et [g:Corneliae].",f:"Amb <i>est</i>: subjecte i atribut en nominatiu. <i>Lucii, Titi, Corneliae</i>: CN de parentiu."},
+ {q:"Cuius filia est Cornelia?",a:"[n:Cornelia] est [n:filia] [g:Cornelii].",f:"<i>Cuius?</i> → genitiu. Compte: <i>Cornelia</i> és la filla i <i>Cornelius</i> el pare."},
  {q:"Cuius servus est Sabinus?",a:"[n:Sabinus] est [n:servus] [g:Cornelii]. [n:Cornelius] est [n:dominus] [g:Sabini].",f:"Genitiu de possessió."},
- {q:"Cuius ancilla est Lydia?",a:"[n:Lydia] est [n:ancilla] [g:Claudiae]. [n:Claudia] est [n:domina] [g:Lydiae].",f:"Genitiu de possessió: -ae."},
  {q:"Quis Corneliam pulsat?",a:"[n:Lucius], [n:puer] [n:improbus], [a:Corneliam] pulsat.",f:"En el text, <i>Corneliam</i> està davant, però és l'acusatiu (CD). El subjecte és <i>Lucius</i>."},
- {q:"Quem pulsat Titus? Cur?",a:"[n:Titus] [a:Lucium] pulsat, quia [n:Lucius] [a:Corneliam] pulsat.",f:"Dos verbs transitius: cada un té el seu subjecte en nominatiu i el seu CD en acusatiu."},
- {q:"Cur Lucius plorat?",a:"[n:Lucius] plorat quia [n:Titus] [a:eum] pulsat.",f:"<i>eum</i> = <i>Lucium</i>: CD de <i>pulsat</i>."},
- {q:"Quem vocat Lucius?",a:"[n:Lucius] [a:Claudiam] vocat. [n:Claudia] est [n:mater] [g:Lucii].",f:"<i>Quem?</i> → acusatiu."},
- {q:"Auditne Claudia filium?",a:"[n:Claudia] [a:filium] non audit, sed [n:Lydia] [a:eum] audit.",f:"<i>filium</i> i <i>eum</i>: CD de <i>audit</i>."},
- {q:"Quem interrogat Claudia? Quid respondet Lydia?",a:"[n:Claudia] [a:Lydiam] interrogat. [n:Lydia] respondet: «[n:Lucius] plorat quia [n:Titus] [a:eum] pulsat.»",f:"En el text, <i>Lydiam</i> està davant: és el CD. Qui pregunta és <i>Claudia</i> (nominatiu)."},
- {q:"Estne Titus puer improbus?",a:"[n:Titus] non est [n:puer] [n:improbus]: [n:Titus] est [n:puer] [n:probus]. [n:Lucius] est [n:puer] [n:improbus].",f:"Atribut amb <i>est</i>: en nominatiu."},
- {q:"Quis Corneliam interrogat? Quid respondet Cornelia?",a:"[n:Claudia] [a:Corneliam] interrogat. [n:Cornelia] respondet: «[n:Lucius] [a:me] pulsat.»",f:"<i>me</i>: CD de <i>pulsat</i>."},
- {q:"Verberatne Claudia Titum? Cur?",a:"[n:Claudia] [a:Titum] non verberat, quia [n:Titus] non est [n:puer] [n:improbus].",f:"<i>Titum</i>: CD de <i>verberat</i>. <i>puer improbus</i>: atribut amb <i>est</i>."},
- {q:"Auditne Cornelius Lucium? Cur?",a:"[n:Cornelius] [a:Lucium] non audit, quia dormit.",f:"<i>dormit</i> no té CD."},
- {q:"Quem verberat Cornelius? Cur?",a:"[n:Cornelius] [n:iratus] [a:Lucium] verberat, quia [n:Lucius] [a:Corneliam] pulsat.",f:"En el text, <i>Lucium</i> està davant: és el CD. <i>iratus</i> va amb el subjecte."},
+ {q:"Quem pulsat Titus? Cur?",a:"[n:Titus] [a:Lucium] pulsat, quia [n:Lucius] [a:Corneliam] pulsat.",f:"Cada verb transitiu té el seu subjecte en nominatiu i el seu CD en acusatiu."},
+ {q:"Quem vocat Lucius?",a:"[n:Lucius] [a:Cornelium] vocat. [n:Cornelius] est [n:pater] [g:Lucii].",f:"<i>Quem?</i> → acusatiu: <i>Cornelium</i>, no <i>Corneliam</i>."},
+ {q:"Auditne Cornelius Lucium? Cur?",a:"[n:Cornelius] [a:Lucium] non audit, quia dormit.",f:"En el text, <i>Lucium</i> està davant: és el CD. <i>dormit</i> no té CD."},
+ {q:"Quis Lucium audit?",a:"[n:Sabinus] [a:Lucium] audit et [a:dominum] vocat.",f:"<i>dominum</i> = <i>Cornelium</i>: CD de <i>vocat</i>."},
+ {q:"Quem verberat Cornelius? Cur?",a:"[n:Cornelius] [a:Lucium] verberat, quia [n:Lucius] [a:Corneliam] pulsat.",f:"Dos verbs transitius, dos CD en acusatiu."},
  {q:"Cur Titus ridet?",a:"[n:Titus] ridet quia [n:Cornelius] [a:Lucium] verberat.",f:"Dins de <i>quia…</i>: subjecte en nominatiu i CD en acusatiu."},
 ];
 
