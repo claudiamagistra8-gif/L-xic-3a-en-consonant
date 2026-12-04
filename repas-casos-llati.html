@@ -320,12 +320,23 @@ function runner(el,items,render,title,intro){
       if(right)score++;
       fb.innerHTML=`<div class="verdict">${right?'✔ Correcte.':'✘ Incorrecte.'}</div>${html}`;
       fb.classList.add('show');el.querySelector('.top span:last-child').textContent='Encerts: '+score;
-      nx.style.display='';nx.focus();
+      nx.style.display='';
+      document.activeElement&&document.activeElement.blur();
+      setTimeout(()=>{nx.dataset.ready=1},400);
     });
-    nx.onclick=()=>{i++;show()};
+    nx.onclick=()=>{if(!nx.dataset.ready)return;i++;show()};
+    el._next=nx;
   }
   show();
 }
+
+/* Intro: primer mostra l'explicació; un segon Intro (després de llegir-la) passa a la següent */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.repeat)return;
+  const card=document.querySelector('section.on .card');
+  const nx=card&&card._next;
+  if(nx&&nx.dataset.ready&&nx.style.display!=='none'){e.preventDefault();nx.click();}
+});
 
 /* 1 */
 runner(document.getElementById('c1'),E1,(b,it,done)=>{
@@ -360,7 +371,11 @@ runner(document.getElementById('c2'),E2,(b,it,done)=>{
     done(all,`<ul style="margin:4px 0 8px;padding-left:20px">${lines.join('')}</ul><p class="sol la">${color(it.s)}</p><p class="tr">${it.t}</p>`);
   };
   b.querySelector('.chk').onclick=check;
-  ins.forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));
+  ins.forEach(x=>x.addEventListener('keydown',e=>{
+    if(e.key!=='Enter')return;
+    e.preventDefault();e.stopPropagation();
+    if(!b.dataset.done)check();
+  }));
 },'2. Escriu la terminació','Escriu la terminació que falta (sense guionet). Pensa: quina funció fa la paraula?');
 
 /* 3 */
