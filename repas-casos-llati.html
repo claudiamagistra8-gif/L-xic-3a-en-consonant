@@ -289,16 +289,20 @@ const E2=[
 /* ================= 3. PREGUNTES I RESPOSTES ================= */
 const TEXT="[n:Iulius] est [n:vir] [n:Romanus]. [n:Aemilia] est [n:femina] [n:Romana]. [n:Marcus] et [n:Quintus] sunt [n:filii] [g:Iulii] et [g:Aemiliae]. [n:Iulia] est [n:filia] [n:parva]. [n:Medus] est [n:servus] [g:Iulii]; [n:Syra] est [n:ancilla] [g:Aemiliae].<br>[n:Iulia] [n:laeta] cantat. [n:Marcus], [n:puer] [n:improbus], [a:Iuliam] pulsat. [n:Iulia] plorat et [a:Aemiliam] vocat. [n:Aemilia] [a:filiam] audit et venit. [n:Iulius] dormit neque [a:filiam] audit. [n:Quintus] [a:Marcum] videt et ridet. Iam [n:Iulius] venit et [a:Marcum] verberat. [n:Marcus] plorat.";
 const E3=[
- {q:"Quis est Iulius?",ok:"[n:Iulius] est [n:vir] [n:Romanus].",bad:["Iulius est virum Romanum.","Iulius est viri Romani."],f:"Amb <i>est</i>, l'atribut va en nominatiu."},
- {q:"Cuius filius est Marcus?",ok:"[n:Marcus] est [n:filius] [g:Iulii] et [g:Aemiliae].",bad:["Marcus est filius Iulius et Aemilia.","Marcus est filium Iulium et Aemiliam."],f:"<i>Cuius?</i> pregunta pel genitiu (parentiu)."},
- {q:"Cuius ancilla est Syra?",ok:"[n:Syra] est [n:ancilla] [g:Aemiliae].",bad:["Syra est ancilla Aemilia.","Syra est ancillam Aemiliam."],f:"<i>Cuius?</i> → genitiu de possessió: -ae."},
- {q:"Quis Iuliam pulsat?",ok:"[n:Marcus] [a:Iuliam] pulsat.",bad:["Marcum Iulia pulsat.","Marci Iuliam pulsat."],f:"<i>Quis?</i> pregunta pel subjecte: nominatiu. «Marcum Iulia pulsat» vol dir que Júlia colpeja Marc."},
- {q:"Quem vocat Iulia?",ok:"[n:Iulia] [a:Aemiliam] vocat.",bad:["Iulia Aemilia vocat.","Iuliam Aemilia vocat."],f:"<i>Quem?</i> pregunta pel CD: acusatiu."},
- {q:"Quis filiam audit?",ok:"[n:Aemilia] [a:filiam] audit.",bad:["Aemiliam filia audit.","Aemiliae filiam audit."],f:"El subjecte (qui sent) va en nominatiu; el CD (a qui sent) en acusatiu."},
- {q:"Auditne Iulius filiam?",ok:"[n:Iulius] [a:filiam] non audit, quia dormit.",bad:["Iulium filia non audit, quia dormit.","Iulius filia non audit, quia dormit."],f:"<i>Iulius</i> fa l'acció (nominatiu) i <i>filiam</i> és el CD (acusatiu)."},
- {q:"Quem videt Quintus?",ok:"[n:Quintus] [a:Marcum] videt.",bad:["Quintus Marcus videt.","Quintum Marcus videt."],f:"<i>Quem?</i> → acusatiu: -um."},
- {q:"Quem verberat Iulius?",ok:"[n:Iulius] [a:Marcum] verberat.",bad:["Iulium Marcus verberat.","Iulius Marci verberat."],f:"«Iulium Marcus verberat» vol dir que Marc pega a Juli."},
- {q:"Cur Marcus plorat?",ok:"[n:Marcus] plorat quia [n:Iulius] [a:Marcum] verberat.",bad:["Marcus plorat quia Iulium Marcus verberat.","Marcus plorat quia Iulius Marcus verberat."],f:"Dins de <i>quia…</i> també cal un subjecte en nominatiu i un CD en acusatiu."},
+ {q:"Quis est Iulius?",a:"[n:Iulius] est [n:vir] [n:Romanus]. [n:Iulius] est [n:pater] [g:Marci], [g:Quinti] et [g:Iuliae].",f:"Amb <i>est</i>: subjecte i atribut en nominatiu. <i>Marci, Quinti, Iuliae</i>: CN de parentiu."},
+ {q:"Quis est Aemilia?",a:"[n:Aemilia] est [n:femina] [n:Romana]. [n:Aemilia] est [n:mater] [g:Marci], [g:Quinti] et [g:Iuliae].",f:"Atribut en nominatiu; CN de parentiu en genitiu."},
+ {q:"Cuius filius est Marcus?",a:"[n:Marcus] est [n:filius] [g:Iulii] et [g:Aemiliae].",f:"<i>Cuius?</i> → la resposta va en genitiu."},
+ {q:"Cuius servus est Medus?",a:"[n:Medus] est [n:servus] [g:Iulii]. [n:Iulius] est [n:dominus] [g:Medi].",f:"Genitiu de possessió."},
+ {q:"Cuius ancilla est Syra?",a:"[n:Syra] est [n:ancilla] [g:Aemiliae]. [n:Aemilia] est [n:domina] [g:Syrae].",f:"Genitiu de possessió: -ae."},
+ {q:"Quis cantat?",a:"[n:Iulia] cantat. [n:Iulia] est [n:puella] [n:laeta].",f:"<i>Quis?</i> → subjecte en nominatiu. <i>Cantat</i> no té CD."},
+ {q:"Quis Iuliam pulsat?",a:"[n:Marcus], [n:puer] [n:improbus], [a:Iuliam] pulsat.",f:"Subjecte en nominatiu; CD de <i>pulsat</i> en acusatiu."},
+ {q:"Cur Iulia plorat?",a:"[n:Iulia] plorat quia [n:Marcus] [a:eam] pulsat.",f:"Dins de <i>quia…</i> també hi ha subjecte (nominatiu) i CD (acusatiu)."},
+ {q:"Quem vocat Iulia?",a:"[n:Iulia] [a:Aemiliam] vocat, non [a:Iulium].",f:"<i>Quem?</i> → la resposta va en acusatiu."},
+ {q:"Auditne Aemilia filiam?",a:"[n:Aemilia] [a:filiam] audit et venit.",f:"<i>filiam</i>: CD de <i>audit</i>."},
+ {q:"Auditne Iulius filiam? Cur?",a:"[n:Iulius] [a:filiam] non audit, quia dormit.",f:"<i>dormit</i> no té CD."},
+ {q:"Quem videt Quintus?",a:"[n:Quintus] [a:Marcum] videt et ridet.",f:"<i>Quem?</i> → acusatiu: -um."},
+ {q:"Quem verberat Iulius? Cur?",a:"[n:Iulius] [a:Marcum] verberat, quia [n:Marcus] [a:Iuliam] pulsat.",f:"Dos verbs transitius, dos CD en acusatiu."},
+ {q:"Cur Marcus plorat?",a:"[n:Marcus] plorat quia [n:Iulius] [a:eum] verberat.",f:"<i>eum</i> = <i>Marcum</i>: CD de <i>verberat</i>."},
 ];
 
 /* ---------- motor comú ---------- */
@@ -378,19 +382,28 @@ runner(document.getElementById('c2'),E2,(b,it,done)=>{
   }));
 },'2. Escriu la terminació','Escriu la terminació que falta (sense guionet). Pensa: quina funció fa la paraula?');
 
-/* 3 */
-runner(document.getElementById('c3'),E3,(b,it,done)=>{
-  const stripped=it.ok.replace(/\[(?:n|g|a):([^\]]+)\]/g,'$1');
-  const opts=shuffle([stripped,...it.bad]);
-  b.innerHTML=`<details class="text"><summary style="cursor:pointer;font-weight:600">Text (fes clic per a llegir-lo)</summary><p class="la" style="margin:10px 0 0">${plain(TEXT)}</p></details>
-    <p class="prompt la"><b>${it.q}</b></p><div class="opts">${opts.map(o=>`<button class="opt long">${o}</button>`).join('')}</div>`;
-  if(!window._readOnce){b.querySelector('details').open=true;window._readOnce=1}
-  b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
-    b.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===stripped)x.innerHTML=color(it.ok)});
-    o.classList.add('picked');
-    done(o.textContent===stripped,`<p class="sol la">${color(it.ok)}</p><p>${it.f}</p>`);
-  });
-},'3. Preguntes i respostes','Llig el text i tria la resposta llatina correcta. Fixa\'t en les terminacions.');
+/* 3: preguntes orals amb resposta model */
+(function(){
+  const el=document.getElementById('c3');let i=0,cols=false;
+  function show(){
+    const it=E3[i];
+    el.innerHTML=`<h2>3. Preguntes i respostes</h2>
+      <p class="tr" style="font-style:normal">Llig el text i respon oralment en llatí, amb una oració completa. Després mira una possible resposta.</p>
+      <div class="text"><p class="la" style="margin:0">${cols?color(TEXT):plain(TEXT)}</p>
+        <div class="row" style="margin-top:10px"><button class="btn ghost tog" style="padding:6px 12px;font-size:.9rem">${cols?'Amaga els colors':'Mostra els casos en colors'}</button></div></div>
+      <div class="top"><span>Pregunta ${i+1} de ${E3.length}</span></div>
+      <p class="prompt la"><b>${it.q}</b></p>
+      <div class="row" style="justify-content:flex-start;margin-top:0"><button class="btn see">Mostra una possible resposta</button></div>
+      <div class="fb"><div class="verdict">Possible resposta</div><p class="sol la">${color(it.a)}</p><p>${it.f}</p></div>
+      <div class="row"><button class="btn ghost prev"${i===0?' disabled':''}>← Anterior</button><button class="btn nxt"${i===E3.length-1?' disabled':''}>Següent →</button></div>`;
+    el.querySelector('.tog').onclick=()=>{cols=!cols;const open=el.querySelector('.fb').classList.contains('show');show();if(open)reveal()};
+    el.querySelector('.see').onclick=reveal;
+    el.querySelector('.prev').onclick=()=>{i--;show()};
+    el.querySelector('.nxt').onclick=()=>{i++;show()};
+  }
+  function reveal(){el.querySelector('.fb').classList.add('show');el.querySelector('.see').style.display='none'}
+  show();
+})();
 </script>
 </body>
 </html>
