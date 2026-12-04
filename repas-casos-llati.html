@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repàs: nominatiu, genitiu i acusatiu · Llatí 4t ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec;--card:#ffffff;--ink:#1d1a16;--mute:#6b645a;--line:#e2dccf;--accent:#7a2e1d;
+  --nom:#1f5fbf;--nom-bg:#e6efff;
+  --gen:#1b8a4a;--gen-bg:#e3f5ea;
+  --acu:#c62828;--acu-bg:#fde8e6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Commissioner,system-ui,sans-serif}
+.la{font-family:"Noto Serif",Georgia,serif}
+header{background:var(--accent);color:#fff;padding:18px 20px 0}
+header h1{margin:0 0 4px;font-size:1.35rem;font-weight:800}
+header p{margin:0 0 14px;opacity:.85;font-size:.92rem}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:rgba(255,255,255,.15);color:#fff;font:600 .95rem Commissioner,sans-serif;padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--accent)}
+main{max-width:880px;margin:0 auto;padding:22px 16px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+h2{margin:0 0 14px;font-size:1.45rem}
+h3{margin:18px 0 6px;font-size:1.05rem}
+.n{color:var(--nom);font-weight:700}.g{color:var(--gen);font-weight:700}.a{color:var(--acu);font-weight:700}
+.chip{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:.9rem;margin:2px 4px 2px 0}
+.chip.n{background:var(--nom-bg)}.chip.g{background:var(--gen-bg)}.chip.a{background:var(--acu-bg)}
+.box{border-left:6px solid;border-radius:10px;padding:12px 16px;margin:12px 0}
+.box.n{border-color:var(--nom);background:var(--nom-bg);color:var(--ink);font-weight:400}
+.box.g{border-color:var(--gen);background:var(--gen-bg);color:var(--ink);font-weight:400}
+.box.a{border-color:var(--acu);background:var(--acu-bg);color:var(--ink);font-weight:400}
+.ex{font-size:1.12rem;margin:6px 0}
+.tr{color:var(--mute);font-style:italic;font-size:.95rem}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.98rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#faf7f1}
+/* slides */
+.slide{display:none;min-height:360px}.slide.on{display:block}
+.slidenav{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.dots{display:flex;gap:6px}.dots span{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots span.on{background:var(--accent)}
+.btn{border:0;background:var(--accent);color:#fff;font:600 1rem Commissioner,sans-serif;padding:10px 18px;border-radius:10px;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+/* exercises */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--mute);font-size:.92rem}
+.prompt{font-size:1.4rem;margin:16px 0 20px;line-height:1.9}
+.target{text-decoration:underline 3px;text-underline-offset:5px;font-weight:700}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{flex:1 1 150px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:14px;font:600 1.05rem Commissioner,sans-serif;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.long{flex-basis:100%;text-align:left;font-family:"Noto Serif",serif;font-weight:400}
+.opt.picked{border-color:var(--ink);border-width:3px}
+.opt:disabled{cursor:default}
+input.blank{width:4.2em;font:700 1.2rem "Noto Serif",serif;padding:2px 6px;border:0;border-bottom:3px solid var(--ink);background:#faf7f1;text-align:center;border-radius:4px 4px 0 0}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;background:#faf7f1;border:1px solid var(--line);display:none}
+.fb.show{display:block}
+.fb .verdict{font-weight:800;margin-bottom:4px}
+.sol{font-size:1.25rem;margin:6px 0}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.legend{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;flex-wrap:wrap;font-size:.85rem}
+.text{background:#faf7f1;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:1.08rem;line-height:1.8;margin-bottom:16px}
+.end{text-align:center;padding:30px 0}
+.end .big{font-size:2.4rem;font-weight:800}
+@media (max-width:600px){.card{padding:18px}.prompt{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nominatiu, genitiu i acusatiu</h1>
+  <p>Llatí 4t ESO · <i>Lingua Latina</i>, cap. I – cap. III (lectio II)</p>
+  <nav>
+    <button data-s="teoria" class="on">Teoria</button>
+    <button data-s="ex1">1. Identifica el cas</button>
+    <button data-s="ex2">2. Terminacions</button>
+    <button data-s="ex3">3. Preguntes i respostes</button>
+  </nav>
+</header>
+<main>
+  <div class="legend">
+    <span class="chip n">Nominatiu</span><span class="chip g">Genitiu</span><span class="chip a">Acusatiu</span>
+  </div>
+
+  <!-- ====== TEORIA ====== -->
+  <section id="teoria" class="on">
+    <div class="card">
+      <div class="slide on">
+        <h2>Els casos en llatí</h2>
+        <p>En llatí, la <b>terminació</b> d'una paraula ens diu quina <b>funció</b> fa en l'oració. Cada terminació és un <b>cas</b>.</p>
+        <p>Hui repassem tres casos. Cada un té sempre el seu color:</p>
+        <div class="box n"><b class="n">NOMINATIU</b> → subjecte i atribut</div>
+        <div class="box g"><b class="g">GENITIU</b> → complement del nom (parentiu i possessió)</div>
+        <div class="box a"><b class="a">ACUSATIU</b> → complement directe</div>
+      </div>
+
+      <div class="slide">
+        <h2>L'ordre no importa: importa la terminació</h2>
+        <p class="ex la"><span class="n">Marcus</span> <span class="a">Iuliam</span> pulsat.</p>
+        <p class="ex la"><span class="a">Iuliam</span> <span class="n">Marcus</span> pulsat.</p>
+        <p class="tr">Les dues oracions volen dir el mateix: Marc colpeja Júlia.</p>
+        <p class="ex la" style="margin-top:18px"><span class="n">Iulia</span> <span class="a">Marcum</span> pulsat.</p>
+        <p class="tr">Ara canvien les terminacions i canvia el significat: Júlia colpeja Marc.</p>
+        <div class="box n" style="margin-top:18px">Per a analitzar una oració no busques la primera paraula: busques les <b>terminacions</b>.</div>
+      </div>
+
+      <div class="slide">
+        <h2><span class="n">Nominatiu</span></h2>
+        <h3>1. Subjecte: qui fa l'acció</h3>
+        <p class="ex la"><span class="n">Marcus</span> ridet. &nbsp; <span class="n">Iulia</span> cantat. &nbsp; <span class="n">Iulius</span> dormit.</p>
+        <h3>2. Atribut: amb el verb copulatiu <span class="la">est / sunt</span></h3>
+        <p class="ex la"><span class="n">Iulia</span> est <span class="n">puella</span> <span class="n">parva</span>.</p>
+        <p class="ex la"><span class="n">Marcus</span> et <span class="n">Quintus</span> sunt <span class="n">filii</span>.</p>
+        <p class="ex la"><span class="n">Tusculum</span> est <span class="n">oppidum</span>.</p>
+        <p class="tr">Amb <i>est / sunt</i>, el subjecte i l'atribut van els dos en nominatiu.</p>
+        <table>
+          <tr><th></th><th>masculí</th><th>femení</th><th>neutre</th></tr>
+          <tr><td>singular</td><td class="la"><span class="n">-us</span> (serv<span class="n">us</span>) · puer · vir</td><td class="la"><span class="n">-a</span> (ancill<span class="n">a</span>)</td><td class="la"><span class="n">-um</span> (oppid<span class="n">um</span>)</td></tr>
+          <tr><td>plural</td><td class="la"><span class="n">-i</span> (serv<span class="n">i</span>)</td><td class="la"><span class="n">-ae</span> (ancill<span class="n">ae</span>)</td><td class="la"><span class="n">-a</span> (oppid<span class="n">a</span>)</td></tr>
+        </table>
+        <p>Pregunta llatina: <b class="la n">Quis?</b> → <span class="la"><span class="n">Quis</span> ridet? <span class="n">Marcus</span> ridet.</span></p>
+      </div>
+
+      <div class="slide">
+        <h2><span class="g">Genitiu</span></h2>
+        <h3>Complement del nom (CN): es tradueix amb «de»</h3>
+        <div class="box g"><b>Parentiu</b> (família)
+          <p class="ex la">Iulia est filia <span class="g">Iulii</span> et <span class="g">Aemiliae</span>.</p>
+          <p class="tr">Júlia és filla de Juli i d'Emília.</p>
+          <p class="ex la">Aemilia est mater <span class="g">Quinti</span>.</p>
+        </div>
+        <div class="box g"><b>Possessió</b> (de qui és)
+          <p class="ex la">Medus est servus <span class="g">Iulii</span>.</p>
+          <p class="ex la">Syra est ancilla <span class="g">Aemiliae</span>.</p>
+          <p class="tr">Siri és l'esclava d'Emília.</p>
+        </div>
+        <table>
+          <tr><th></th><th>masculí / neutre</th><th>femení</th></tr>
+          <tr><td>singular</td><td class="la"><span class="g">-i</span> (Iuli<span class="g">i</span>, serv<span class="g">i</span>, oppid<span class="g">i</span>, puer<span class="g">i</span>, vir<span class="g">i</span>)</td><td class="la"><span class="g">-ae</span> (Aemili<span class="g">ae</span>, Itali<span class="g">ae</span>)</td></tr>
+        </table>
+        <p>Pregunta llatina: <b class="la g">Cuius?</b> (de qui?) → <span class="la"><span class="g">Cuius</span> filius est Marcus? Marcus est filius <span class="g">Iulii</span>.</span></p>
+      </div>
+
+      <div class="slide">
+        <h2><span class="a">Acusatiu</span></h2>
+        <h3>Complement directe (CD) dels verbs transitius</h3>
+        <p>Verbs transitius: <span class="la">pulsat, verberat, vocat, audit, videt, interrogat</span>.</p>
+        <p class="ex la">Marcus <span class="a">Iuliam</span> pulsat.</p>
+        <p class="ex la">Iulius <span class="a">Marcum</span> verberat.</p>
+        <p class="ex la">Aemilia <span class="a">filiam</span> audit.</p>
+        <p class="tr">Emília sent la filla.</p>
+        <table>
+          <tr><th></th><th>masculí</th><th>femení</th><th>neutre</th></tr>
+          <tr><td>singular</td><td class="la"><span class="a">-um</span> (Marc<span class="a">um</span>, puer<span class="a">um</span>, vir<span class="a">um</span>)</td><td class="la"><span class="a">-am</span> (Iuli<span class="a">am</span>)</td><td class="la"><span class="a">-um</span> (oppid<span class="a">um</span>)</td></tr>
+        </table>
+        <p>Pregunta llatina: <b class="la a">Quem?</b> (a qui?) → <span class="la"><span class="a">Quem</span> verberat Iulius? Iulius <span class="a">Marcum</span> verberat.</span></p>
+        <div class="box a">Verbs <b>sense</b> CD: <span class="la">cantat, plorat, ridet, venit, dormit</span>. Amb ells no hi ha acusatiu.</div>
+      </div>
+
+      <div class="slide">
+        <h2>Atenció a les trampes</h2>
+        <div class="box n"><b>Neutre:</b> el nominatiu i l'acusatiu singular són iguals (<span class="la">-um</span>).
+          <p class="ex la"><span class="n">Tusculum</span> est <span class="n">oppidum</span>. <span class="tr">→ aquí és nominatiu: va amb <i>est</i>.</span></p>
+        </div>
+        <div class="box g"><b>-i</b> pot ser dues coses:
+          <p class="ex la">Medus est servus <span class="g">Iulii</span>. <span class="tr">→ genitiu singular</span></p>
+          <p class="ex la">Medus et Davus sunt <span class="n">servi</span>. <span class="tr">→ nominatiu plural</span></p>
+        </div>
+        <div class="box a"><b>-a / -am:</b> només una lletra de diferència!
+          <p class="ex la"><span class="n">Iulia</span> plorat. <span class="tr">→ nominatiu</span> &nbsp;·&nbsp; Marcus <span class="a">Iuliam</span> pulsat. <span class="tr">→ acusatiu</span></p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <h2>Resum</h2>
+        <table>
+          <tr><th>Cas</th><th>Funció</th><th>Terminacions (sg.)</th><th>Pregunta</th></tr>
+          <tr><td class="n">Nominatiu</td><td>Subjecte<br>Atribut (amb <i>est / sunt</i>)</td><td class="la">-us, -a, -um · puer, vir<br><small>pl.: -i, -ae, -a</small></td><td class="la n">Quis?</td></tr>
+          <tr><td class="g">Genitiu</td><td>Complement del nom<br>(parentiu, possessió)</td><td class="la">-i, -ae</td><td class="la g">Cuius?</td></tr>
+          <tr><td class="a">Acusatiu</td><td>Complement directe<br>(verbs transitius)</td><td class="la">-um, -am</td><td class="la a">Quem?</td></tr>
+        </table>
+        <h3>Pas a pas</h3>
+        <p class="ex la"><span class="n">Davus</span> <span class="a">servum</span> <span class="g">Iulii</span> vocat.</p>
+        <ol>
+          <li>Busca el verb: <i class="la">vocat</i> (és transitiu: tindrà CD).</li>
+          <li>Busca el <span class="n">nominatiu</span> → subjecte: <i class="la">Davus</i>.</li>
+          <li>Busca l'<span class="a">acusatiu</span> → CD: <i class="la">servum</i>.</li>
+          <li>Busca el <span class="g">genitiu</span> → CN del nom que té al costat: <i class="la">Iulii</i> (de <i>servum</i>).</li>
+        </ol>
+        <p class="tr">Dau crida l'esclau de Juli.</p>
+        <div class="row"><button class="btn" onclick="go('ex1')">Comença els exercicis →</button></div>
+      </div>
+
+      <div class="slidenav">
+        <button class="btn ghost" id="prev">← Anterior</button>
+        <div class="dots" id="dots"></div>
+        <button class="btn" id="next">Següent →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== EXERCICIS ====== -->
+  <section id="ex1"><div class="card" id="c1"></div></section>
+  <section id="ex2"><div class="card" id="c2"></div></section>
+  <section id="ex3"><div class="card" id="c3"></div></section>
+</main>
+
+<script>
+const CASE={n:'nominatiu',g:'genitiu',a:'acusatiu'};
+const CASEU={n:'Nominatiu',g:'Genitiu',a:'Acusatiu'};
+
+/* ---------- navegació ---------- */
+const tabs=document.querySelectorAll('nav button');
+function go(id){
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  window.scrollTo(0,0);
+}
+tabs.forEach(b=>b.onclick=()=>go(b.dataset.s));
+
+/* ---------- diapositives ---------- */
+const slides=[...document.querySelectorAll('.slide')];let si=0;
+const dots=document.getElementById('dots');
+slides.forEach(()=>dots.appendChild(document.createElement('span')));
+function showSlide(i){
+  si=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===si));
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===si));
+  document.getElementById('prev').disabled=si===0;
+  document.getElementById('next').disabled=si===slides.length-1;
+}
+document.getElementById('prev').onclick=()=>showSlide(si-1);
+document.getElementById('next').onclick=()=>showSlide(si+1);
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('teoria').classList.contains('on'))return;
+  if(e.key==='ArrowRight')showSlide(si+1);if(e.key==='ArrowLeft')showSlide(si-1);
+});
+showSlide(0);
+
+/* ---------- format: [n:paraula] → color; [n*:paraula] → paraula objectiu ---------- */
+function color(s){return s.replace(/\[(n|g|a)\*?:([^\]]+)\]/g,(m,c,w)=>`<span class="${c}">${w.replace(/[{}]/g,'')}</span>`)}
+function plain(s){return s.replace(/\[(n|g|a)(\*?):([^\]]+)\]/g,(m,c,t,w)=>t?`<span class="target">${w}</span>`:w)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ================= 1. IDENTIFICA EL CAS ================= */
+const E1=[
+ {s:"[n*:Marcus] [a:Iuliam] pulsat.",f:"Subjecte de <i>pulsat</i>.",t:"Marc colpeja Júlia."},
+ {s:"[n:Marcus] [a*:Iuliam] pulsat.",f:"CD de <i>pulsat</i> (verb transitiu).",t:"Marc colpeja Júlia."},
+ {s:"[n:Iulia] est [n:filia] [g*:Iulii].",f:"CN de <i>filia</i>: parentiu.",t:"Júlia és filla de Juli."},
+ {s:"[n:Iulia] est [n*:puella] [n:parva].",f:"Atribut amb el verb copulatiu <i>est</i>.",t:"Júlia és una xiqueta menuda."},
+ {s:"[n:Medus] est [n:servus] [g*:Iulii].",f:"CN de <i>servus</i>: possessió.",t:"Med és esclau de Juli."},
+ {s:"[n*:Iulius] [a:Marcum] verberat.",f:"Subjecte de <i>verberat</i>.",t:"Juli pega a Marc."},
+ {s:"[a*:Filium] [n:pater] vocat.",f:"CD de <i>vocat</i>. Està davant, però la terminació -um mana.",t:"El pare crida el fill."},
+ {s:"[n:Syra] est [n:ancilla] [g*:Aemiliae].",f:"CN de <i>ancilla</i>: possessió.",t:"Siri és l'esclava d'Emília."},
+ {s:"[n:Marcus] et [n:Quintus] sunt [n*:filii].",f:"Atribut (plural) amb <i>sunt</i>.",t:"Marc i Quint són fills."},
+ {s:"[n:Tusculum] est [n*:oppidum].",f:"Atribut amb <i>est</i>. Neutre: -um també és nominatiu.",t:"Túsculum és una ciutat."},
+ {s:"[n:Aemilia] [a*:Syram] interrogat.",f:"CD de <i>interrogat</i>.",t:"Emília pregunta a Siri."},
+ {s:"[n:Aemilia] est [n:mater] [g*:Quinti].",f:"CN de <i>mater</i>: parentiu.",t:"Emília és la mare de Quint."},
+ {s:"[a:Puerum] [n*:servus] videt.",f:"Subjecte de <i>videt</i>, encara que no estiga al principi.",t:"L'esclau veu el xiquet."},
+ {s:"[n:Iulius] est [n*:dominus] [g:Medi].",f:"Atribut amb <i>est</i>.",t:"Juli és l'amo de Med."},
+ {s:"[n:Brundisium] est [n:oppidum] [g*:Italiae].",f:"CN de <i>oppidum</i>.",t:"Brundísium és una ciutat d'Itàlia."},
+ {s:"[n:Iulia] [a*:Aemiliam] vocat.",f:"CD de <i>vocat</i>.",t:"Júlia crida Emília."},
+];
+function caseOf(s){return s.match(/\[(n|g|a)\*:/)[1]}
+
+/* ================= 2. TERMINACIONS ================= */
+/* [cas:arrel{terminació}] */
+const E2=[
+ {s:"[n:Marc{us}] [a:Iuliam] pulsat.",t:"Marc colpeja Júlia."},
+ {s:"[n:Iulius] [a:Marc{um}] verberat.",t:"Juli pega a Marc."},
+ {s:"[n:Iulia] est [n:fili{a}] [g:Iulii].",t:"Júlia és filla de Juli."},
+ {s:"[n:Quintus] est [n:filius] [g:Aemili{ae}].",t:"Quint és fill d'Emília."},
+ {s:"[n:Aemilia] [a:Syr{am}] vocat.",t:"Emília crida Siri."},
+ {s:"[n:Medus] est [n:serv{us}] [g:Iuli{i}].",t:"Med és esclau de Juli."},
+ {s:"[n:Mater] [a:Quint{um}] videt.",t:"La mare veu Quint."},
+ {s:"[n:Marcus] est [n:puer] [n:improb{us}].",t:"Marc és un xiquet dolent."},
+ {s:"[n:Marcus] et [n:Quintus] sunt [n:fili{i}] [g:Iulii].",t:"Marc i Quint són fills de Juli."},
+ {s:"[n:Tusculum] est [n:oppid{um}] [g:Itali{ae}].",t:"Túsculum és una ciutat d'Itàlia."},
+ {s:"[n:Aemilia] [n:irat{a}] [a:Marc{um}] verberat.",t:"Emília, enfadada, pega a Marc."},
+ {s:"[n:Domin{us}] [a:serv{um}] vocat.",t:"L'amo crida l'esclau."},
+ {s:"[n:Syra] est [n:ancill{a}] [g:Aemiliae].",t:"Siri és l'esclava d'Emília."},
+ {s:"[n:Iulia] [n:laet{a}] cantat.",t:"Júlia canta contenta."},
+ {s:"[n:Pater] [a:Syr{am}] audit.",t:"El pare sent Siri."},
+];
+
+/* ================= 3. PREGUNTES I RESPOSTES ================= */
+const TEXT="[n:Iulius] est [n:vir] [n:Romanus]. [n:Aemilia] est [n:femina] [n:Romana]. [n:Marcus] et [n:Quintus] sunt [n:filii] [g:Iulii] et [g:Aemiliae]. [n:Iulia] est [n:filia] [n:parva]. [n:Medus] est [n:servus] [g:Iulii]; [n:Syra] est [n:ancilla] [g:Aemiliae].<br>[n:Iulia] [n:laeta] cantat. [n:Marcus], [n:puer] [n:improbus], [a:Iuliam] pulsat. [n:Iulia] plorat et [a:Aemiliam] vocat. [n:Aemilia] [a:filiam] audit et venit. [n:Iulius] dormit neque [a:filiam] audit. [n:Quintus] [a:Marcum] videt et ridet. Iam [n:Iulius] venit et [a:Marcum] verberat. [n:Marcus] plorat.";
+const E3=[
+ {q:"Quis est Iulius?",ok:"[n:Iulius] est [n:vir] [n:Romanus].",bad:["Iulius est virum Romanum.","Iulius est viri Romani."],f:"Amb <i>est</i>, l'atribut va en nominatiu."},
+ {q:"Cuius filius est Marcus?",ok:"[n:Marcus] est [n:filius] [g:Iulii] et [g:Aemiliae].",bad:["Marcus est filius Iulius et Aemilia.","Marcus est filium Iulium et Aemiliam."],f:"<i>Cuius?</i> pregunta pel genitiu (parentiu)."},
+ {q:"Cuius ancilla est Syra?",ok:"[n:Syra] est [n:ancilla] [g:Aemiliae].",bad:["Syra est ancilla Aemilia.","Syra est ancillam Aemiliam."],f:"<i>Cuius?</i> → genitiu de possessió: -ae."},
+ {q:"Quis Iuliam pulsat?",ok:"[n:Marcus] [a:Iuliam] pulsat.",bad:["Marcum Iulia pulsat.","Marci Iuliam pulsat."],f:"<i>Quis?</i> pregunta pel subjecte: nominatiu. «Marcum Iulia pulsat» vol dir que Júlia colpeja Marc."},
+ {q:"Quem vocat Iulia?",ok:"[n:Iulia] [a:Aemiliam] vocat.",bad:["Iulia Aemilia vocat.","Iuliam Aemilia vocat."],f:"<i>Quem?</i> pregunta pel CD: acusatiu."},
+ {q:"Quis filiam audit?",ok:"[n:Aemilia] [a:filiam] audit.",bad:["Aemiliam filia audit.","Aemiliae filiam audit."],f:"El subjecte (qui sent) va en nominatiu; el CD (a qui sent) en acusatiu."},
+ {q:"Auditne Iulius filiam?",ok:"[n:Iulius] [a:filiam] non audit, quia dormit.",bad:["Iulium filia non audit, quia dormit.","Iulius filia non audit, quia dormit."],f:"<i>Iulius</i> fa l'acció (nominatiu) i <i>filiam</i> és el CD (acusatiu)."},
+ {q:"Quem videt Quintus?",ok:"[n:Quintus] [a:Marcum] videt.",bad:["Quintus Marcus videt.","Quintum Marcus videt."],f:"<i>Quem?</i> → acusatiu: -um."},
+ {q:"Quem verberat Iulius?",ok:"[n:Iulius] [a:Marcum] verberat.",bad:["Iulium Marcus verberat.","Iulius Marci verberat."],f:"«Iulium Marcus verberat» vol dir que Marc pega a Juli."},
+ {q:"Cur Marcus plorat?",ok:"[n:Marcus] plorat quia [n:Iulius] [a:Marcum] verberat.",bad:["Marcus plorat quia Iulium Marcus verberat.","Marcus plorat quia Iulius Marcus verberat."],f:"Dins de <i>quia…</i> també cal un subjecte en nominatiu i un CD en acusatiu."},
+];
+
+/* ---------- motor comú ---------- */
+function runner(el,items,render,title,intro){
+  let i=0,score=0,order=shuffle(items.map((_,k)=>k));
+  function end(){
+    el.innerHTML=`<h2>${title}</h2><div class="end"><div class="big">${score} / ${items.length}</div>
+    <p>encerts</p><div class="row" style="justify-content:center"><button class="btn ghost" id="again">Torna a començar</button></div></div>`;
+    el.querySelector('#again').onclick=()=>{i=0;score=0;order=shuffle(order);show()};
+  }
+  function show(){
+    if(i>=items.length)return end();
+    el.innerHTML=`<h2>${title}</h2><p class="tr" style="font-style:normal">${intro}</p>
+      <div class="top"><span>Pregunta ${i+1} de ${items.length}</span><span>Encerts: ${score}</span></div>
+      <div class="body"></div><div class="fb"></div>
+      <div class="row"><button class="btn next" style="display:none">${i+1<items.length?'Següent →':'Veure resultat'}</button></div>`;
+    const fb=el.querySelector('.fb'),nx=el.querySelector('.next');
+    render(el.querySelector('.body'),items[order[i]],(right,html)=>{
+      if(right)score++;
+      fb.innerHTML=`<div class="verdict">${right?'✔ Correcte.':'✘ Incorrecte.'}</div>${html}`;
+      fb.classList.add('show');el.querySelector('.top span:last-child').textContent='Encerts: '+score;
+      nx.style.display='';nx.focus();
+    });
+    nx.onclick=()=>{i++;show()};
+  }
+  show();
+}
+
+/* 1 */
+runner(document.getElementById('c1'),E1,(b,it,done)=>{
+  const c=caseOf(it.s);
+  b.innerHTML=`<p class="prompt la">${plain(it.s)}</p><div class="opts">${['n','g','a'].map(k=>`<button class="opt" data-k="${k}">${CASEU[k]}</button>`).join('')}</div>`;
+  b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+    b.querySelectorAll('.opt').forEach(x=>x.disabled=true);o.classList.add('picked');
+    const ok=b.querySelector(`.opt[data-k="${c}"]`);ok.classList.add(c);ok.style.background=`var(--${{n:'nom',g:'gen',a:'acu'}[c]}-bg)`;
+    const w=it.s.match(/\[[nga]\*:([^\]]+)\]/)[1];
+    b.querySelector('.prompt').innerHTML=color(it.s);
+    done(o.dataset.k===c,`<p><b class="la ${c}">${w}</b> està en <b class="${c}">${CASE[c]}</b>. ${it.f}</p><p class="sol la">${color(it.s)}</p><p class="tr">${it.t}</p>`);
+  });
+},'1. Identifica el cas','Tria en quin cas està la paraula subratllada.');
+
+/* 2 */
+runner(document.getElementById('c2'),E2,(b,it,done)=>{
+  let n=0;const answers=[];
+  const html=it.s.replace(/\[(n|g|a):([^\]]+)\]/g,(m,c,w)=>{
+    if(!w.includes('{'))return w;
+    return w.replace(/\{([^}]+)\}/,(mm,e)=>{answers.push({c,e});return `<input class="blank" data-i="${n++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminació">`});
+  });
+  b.innerHTML=`<p class="prompt la">${html}</p><div class="row" style="justify-content:flex-start;margin-top:0"><button class="btn chk">Comprova</button></div>`;
+  const ins=[...b.querySelectorAll('input')];ins[0].focus();
+  const check=()=>{
+    if(b.dataset.done)return;b.dataset.done=1;
+    let all=true;const lines=[];
+    ins.forEach((inp,k)=>{
+      const v=inp.value.trim().toLowerCase().replace(/^-/,'');const a=answers[k];const ok=v===a.e;if(!ok)all=false;
+      lines.push(`<li>Terminació <b class="la ${a.c}">-${a.e}</b> → <span class="${a.c}">${CASE[a.c]}</span>${ok?'':` (has escrit «${inp.value||'—'}»)`}</li>`);
+    });
+    b.querySelector('.prompt').innerHTML=color(it.s);b.querySelector('.chk').style.display='none';
+    done(all,`<ul style="margin:4px 0 8px;padding-left:20px">${lines.join('')}</ul><p class="sol la">${color(it.s)}</p><p class="tr">${it.t}</p>`);
+  };
+  b.querySelector('.chk').onclick=check;
+  ins.forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));
+},'2. Escriu la terminació','Escriu la terminació que falta (sense guionet). Pensa: quina funció fa la paraula?');
+
+/* 3 */
+runner(document.getElementById('c3'),E3,(b,it,done)=>{
+  const stripped=it.ok.replace(/\[(?:n|g|a):([^\]]+)\]/g,'$1');
+  const opts=shuffle([stripped,...it.bad]);
+  b.innerHTML=`<details class="text"><summary style="cursor:pointer;font-weight:600">Text (fes clic per a llegir-lo)</summary><p class="la" style="margin:10px 0 0">${plain(TEXT)}</p></details>
+    <p class="prompt la"><b>${it.q}</b></p><div class="opts">${opts.map(o=>`<button class="opt long">${o}</button>`).join('')}</div>`;
+  if(!window._readOnce){b.querySelector('details').open=true;window._readOnce=1}
+  b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+    b.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===stripped)x.innerHTML=color(it.ok)});
+    o.classList.add('picked');
+    done(o.textContent===stripped,`<p class="sol la">${color(it.ok)}</p><p>${it.f}</p>`);
+  });
+},'3. Preguntes i respostes','Llig el text i tria la resposta llatina correcta. Fixa\'t en les terminacions.');
+</script>
+</body>
+</html>
